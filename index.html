@@ -440,7 +440,7 @@
         cd.appendChild(el("div", "card-sub", sub));
         return cd;
       }
-      grid.appendChild(card("이번 달 직접 쓴 돈", txSum, "spend", "일상 " + man(dailySum) + (bigSum ? " + 큰 지출 " + man(bigSum) : "")));
+      grid.appendChild(card(nav && nav.idx !== nav.cur ? "그 회기에 직접 쓴 돈" : "이번 달 직접 쓴 돈", txSum, "spend", "일상 " + man(dailySum) + (bigSum ? " + 큰 지출 " + man(bigSum) : "")));
       grid.appendChild(card("매달 나가는 고정비", fixedSum, "fixed", (function () {
         var g = {}, order = [];
         fixed.forEach(function (f) { var k = f.category || "기타"; if (!(k in g)) { g[k] = 0; order.push(k); } g[k] += Number(f.amount) || 0; });
